@@ -126,11 +126,11 @@ download_pe() {
 }
 
 if [[ "$ia_missing" -eq 1 ]]; then
-  ia_cache="$cache_dir/GDItemAssistant-1.5.9700.13021.exe"
+  ia_cache="$cache_dir/GDItemAssistant-1.5.9816.11710.exe"
   download_with_hash \
-    'https://github.com/marius00/iagd/releases/download/1.5.9700.13021/GDItemAssistant.exe' \
+    'https://github.com/marius00/iagd/releases/download/1.5.9816.11710/GDItemAssistant.exe' \
     "$ia_cache" sha256 \
-    '445eded974f2450480423292ee137989c5d02e6de770ee57b5351ab62af81d34'
+    '80c1d1bacc31f135597afb5a04f23b6754181a078a4ab5f7359be3382971081b'
   install -m 0644 "$ia_cache" "$installer_dir/item-assistant-installer.exe"
 fi
 

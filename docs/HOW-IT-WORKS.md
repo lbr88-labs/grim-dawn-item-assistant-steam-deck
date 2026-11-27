@@ -21,10 +21,19 @@ Steam App 219990
 Its launch sequence is:
 
 1. Steam invokes the custom tool for App ID `219990` using `waitforexitandrun`.
-2. The wrapper starts `IAGrim.exe` with official Proton 10's `runinprefix` action.
-3. It waits 15 seconds so the Item Assistant UI, WebView2, and injection loop can initialize.
-4. It calls official Proton 10's `run` action with Steam's original Grim Dawn executable and arguments unchanged.
-5. When the game exits, it asks Wine to close `IAGrim.exe`, preventing Steam from remaining in a false Running state.
+2. The automatic updater recovers any interrupted transaction, verifies the active generation, and checks published versioned release metadata from the expected `lbr88/decky-grim-dawn-item-assistant` GitHub repository.
+3. An eligible release is backed up, installed with its exact bridge, and accepted only after preflight plus a controlled Item Assistant readiness test; any failure restores the previous program and user data.
+4. A preflight verifies the installed `IAGrim.dll` against the Decky bridge manifest. A missing or overwritten bridge blocks the game launch.
+5. The preflight defers Item Assistant's built-in update check, because an upstream update must be paired with a version-matched bridge first.
+6. The wrapper starts `IAGrim.exe` with official Proton 10's `runinprefix` action.
+7. It waits 15 seconds so the Item Assistant UI, WebView2, and injection loop can initialize.
+8. It calls official Proton 10's `run` action with Steam's original Grim Dawn executable and arguments unchanged.
+9. When the game exits, it asks Wine to close `IAGrim.exe`, preventing Steam from remaining in a false Running state.
+
+The preflight preserves the original Item Assistant settings once as
+`settings.json.gdia-update-backup` and changes only `nextUpdateCheck`. Updates
+are intentionally managed by this integration so the upstream application and
+the patched Decky bridge are installed and verified as one unit.
 
 All other Proton verbs are forwarded directly to official Proton 10. The installed tool symlinks to the existing Proton runtime, so it does not patch or redistribute Proton.
 

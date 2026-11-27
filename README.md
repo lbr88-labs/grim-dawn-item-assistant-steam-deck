@@ -62,6 +62,8 @@ The repository scripts detect the normal Steam Deck paths and also accept `STEAM
 
 Gaming Mode exposes both windows in Steam's window switcher. The full Item Assistant interface is usable there, but its layout is much more comfortable in Desktop Mode or on Windows. The automatic infinite-stash import works without switching windows.
 
+Automatic Item Assistant updates are managed by the compatibility tool. It accepts only a fully published versioned release from `lbr88/decky-grim-dawn-item-assistant` containing the official installer, its exact CI-tested Decky bridge, and repository-bound SHA-256 metadata. It captures a complete rollback generation and validates the candidate under Proton before launching Grim Dawn. Any failed or interrupted update restores the previous verified pair. The current working installation is preserved as `generation-1` under `~/.local/share/gdia-steam-deck/update/`.
+
 ## Known-good versions
 
 These are a record of the tested system, not a promise that they are the only compatible versions:
@@ -70,7 +72,7 @@ These are a record of the tested system, not a promise that they are the only co
 - Steam edition of Grim Dawn, App ID `219990`
 - Proton 10.0
 - Protontricks 1.14.1 Flatpak (configuration only)
-- Grim Dawn Item Assistant 1.5.9700.13021
+- Grim Dawn Item Assistant 1.5.9816.11710
 - .NET Desktop Runtime 10.0.11, Windows x64
 - Microsoft Edge WebView2 Runtime 151.0.4129.93
 

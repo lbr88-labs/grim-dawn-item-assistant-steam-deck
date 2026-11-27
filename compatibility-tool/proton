@@ -10,6 +10,7 @@ steam_root="${STEAM_COMPAT_CLIENT_INSTALL_PATH:-$HOME/.local/share/Steam}"
 compat_data="${STEAM_COMPAT_DATA_PATH:-$steam_root/steamapps/compatdata/219990}"
 prefix="$compat_data/pfx"
 ia_dir="$prefix/drive_c/Program Files/IAGD"
+ia_data="$prefix/drive_c/users/steamuser/AppData/Local/EvilSoft/IAGD"
 webview_root="$prefix/drive_c/Program Files (x86)/Microsoft/EdgeWebView/Application"
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/gdia-steam-deck"
 log_file="$state_dir/launch.log"
@@ -59,6 +60,26 @@ if [[ "${1-}" == "waitforexitandrun" ]]; then
 
   if [[ ! -f "$ia_dir/IAGrim.exe" ]]; then
     log "ERROR: Item Assistant is not installed at $ia_dir/IAGrim.exe"
+    exit 1
+  fi
+
+  update_status=0
+  python3 "$tool_dir/gdia-automatic-update.py" \
+      --tool-dir "$tool_dir" \
+      --program-dir "$ia_dir" \
+      --data-dir "$ia_data" \
+      --update-root "${XDG_DATA_HOME:-$HOME/.local/share}/gdia-steam-deck/update" \
+      >>"$log_file" 2>&1 || update_status=$?
+  if [[ "$update_status" -ne 0 && "$update_status" -ne 10 ]]; then
+    log "ERROR: Automatic updater did not confirm a launchable pair (status $update_status)"
+    exit 1
+  fi
+
+  if ! python3 "$tool_dir/runtime-preflight.py" \
+      "$ia_dir/IAGrim.dll" \
+      "$ia_dir/decky-bridge-manifest.json" \
+      "$ia_data/settings.json" >>"$log_file" 2>&1; then
+    log "ERROR: Item Assistant/Decky bridge preflight failed; refusing to start Grim Dawn"
     exit 1
   fi
 

@@ -40,6 +40,10 @@ tool_is_current() {
   cmp -s "$repo_root/compatibility-tool/proton" "$target/proton" || return 1
   cmp -s "$repo_root/compatibility-tool/compatibilitytool.vdf" "$target/compatibilitytool.vdf" || return 1
   cmp -s "$repo_root/compatibility-tool/toolmanifest.vdf" "$target/toolmanifest.vdf" || return 1
+  cmp -s "$repo_root/scripts/runtime-preflight.py" "$target/runtime-preflight.py" || return 1
+  cmp -s "$repo_root/scripts/gdia-automatic-update.py" "$target/gdia-automatic-update.py" || return 1
+  diff -qr "$repo_root/scripts/gdia_update" "$target/gdia_update" >/dev/null || return 1
+  cmp -s "$repo_root/update/update-config.json" "$target/update-config.json" || return 1
   [[ -L "$target/upstream-proton" && "$(readlink -- "$target/upstream-proton")" == "$proton_dir/proton" ]] || return 1
 
   for runtime_file in "${required_runtime_files[@]}"; do
@@ -64,6 +68,10 @@ mkdir -p "$target"
 install -m 0755 "$repo_root/compatibility-tool/proton" "$target/proton"
 install -m 0644 "$repo_root/compatibility-tool/compatibilitytool.vdf" "$target/compatibilitytool.vdf"
 install -m 0644 "$repo_root/compatibility-tool/toolmanifest.vdf" "$target/toolmanifest.vdf"
+install -m 0755 "$repo_root/scripts/runtime-preflight.py" "$target/runtime-preflight.py"
+install -m 0755 "$repo_root/scripts/gdia-automatic-update.py" "$target/gdia-automatic-update.py"
+cp -a "$repo_root/scripts/gdia_update" "$target/gdia_update"
+install -m 0644 "$repo_root/update/update-config.json" "$target/update-config.json"
 
 ln -s "$proton_dir/proton" "$target/upstream-proton"
 for runtime_file in "${required_runtime_files[@]}"; do

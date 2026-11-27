@@ -23,6 +23,13 @@ This usually means Item Assistant was launched separately before Steam. Proton's
 3. Confirm Grim Dawn uses **GD Item Assistant - Proton 10** and has empty Launch Options.
 4. Launch only the official Grim Dawn entry. The custom tool starts Item Assistant itself.
 
+## Launcher reports that the Decky bridge preflight failed
+
+Do not bypass this check. An Item Assistant update can replace `IAGrim.dll`,
+which also removes the Decky transfer bridge. Install a bridge release built for
+that exact Item Assistant version, then rerun `scripts/install-compatibility-tool.sh`.
+The launcher refuses to start Grim Dawn until the manifest hash matches the DLL.
+
 ## Grim Dawn opens as a black window
 
 Remove old combined batch, VBScript, or shell launch options. They were tested and rejected because the injector could connect while the game still rendered as a black 1280×800 window.
@@ -79,6 +86,12 @@ Item Assistant was started with the wrong working directory. Use `scripts/run-ia
 Run `scripts/diagnose.sh`. If the WebView2 check fails, run `scripts/ensure-windows-components.sh`. It checks every component and downloads only the missing x64 Evergreen WebView2 Runtime into prefix `219990`.
 
 The launch scripts select the installed WebView2 version dynamically. Do not paste the tested version number into a local launcher.
+
+## Automatic update recovery
+
+Updater state and verified generations are stored under `~/.local/share/gdia-steam-deck/update/`. `state.json` identifies the active and last-known-working generation; an interrupted transaction is rolled back before the launcher checks the network. Failed candidates are recorded so the same broken release is not retried on every Play press.
+
+If launch reports that recovery verification failed, do not delete the generation store. Run `scripts/diagnose.sh` and preserve the update directory and launch log for repair. Ordinary network, metadata, hash, or compatibility failures are quiet and launch the last working generation automatically.
 
 ## The installer asks for Windows installer files
 

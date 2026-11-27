@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GDIA immutable GitHub Release manifest",
+  "type": "object",
+  "required": [
+    "schemaVersion", "repository", "releaseTag", "releaseId", "sequence",
+    "minimumUpdaterVersion", "itemAssistantVersion", "sourceCommit",
+    "originalDllSha256", "patchedDllSha256", "bridgeProtocol", "rollback", "artifacts"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "repository": {"const": "lbr88/decky-grim-dawn-item-assistant"},
+    "releaseTag": {"type": "string", "pattern": "^gdia-update-"},
+    "sequence": {"type": "integer", "minimum": 1},
+    "artifacts": {"type": "array", "minItems": 2, "maxItems": 2}
+  }
+}

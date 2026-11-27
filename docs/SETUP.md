@@ -55,7 +55,7 @@ The script inspects prefix `219990` before doing anything. It checks Item Assist
 
 The automatic installer uses these official downloads:
 
-- Tested [Grim Dawn Item Assistant release](https://github.com/marius00/iagd/releases/tag/1.5.9700.13021)
+- Tested [Grim Dawn Item Assistant release](https://github.com/marius00/iagd/releases/tag/1.5.9816.11710)
 - Microsoft .NET Desktop Runtime 10.0.11 for Windows x64
 - Microsoft's x64 WebView2 Evergreen standalone installer
 
