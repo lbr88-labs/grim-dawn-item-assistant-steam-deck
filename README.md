@@ -7,7 +7,7 @@ The key is a small, Grim-Dawn-only Steam compatibility tool. When you launch the
 ## Optional Decky companion plugin
 
 After completing this setup, you can add the
-[Grim Dawn Item Assistant for Decky](https://github.com/lbr88/decky-grim-dawn-item-assistant)
+[Grim Dawn Item Assistant for Decky](https://github.com/lbr88-labs/decky-grim-dawn-item-assistant)
 companion plugin. It provides a controller-friendly Quick Access interface for
 searching Item Assistant storage and sending selected items back to Grim Dawn
 without switching to the full Item Assistant window. Install this base setup
@@ -28,7 +28,7 @@ The complete workflow was tested end to end on a Steam Deck on 19 August 2026. S
 
 For the usual no-typing Steam Deck experience, download:
 
-**[Install-Grim-Dawn-Item-Assistant.desktop](https://github.com/lbr88/grim-dawn-item-assistant-steam-deck/releases/latest/download/Install-Grim-Dawn-Item-Assistant.desktop)**
+**[Install-Grim-Dawn-Item-Assistant.desktop](https://github.com/lbr88-labs/grim-dawn-item-assistant-steam-deck/releases/latest/download/Install-Grim-Dawn-Item-Assistant.desktop)**
 
 In Desktop Mode, move the downloaded file to the Desktop and double-click it. It downloads this repository and opens a guided KDE installer. The wizard checks the existing Grim Dawn prefix first, skips everything already installed, downloads any missing official Windows components itself, and installs or updates the combined Steam launcher. There are no Windows-installer file pickers.
 
@@ -62,7 +62,7 @@ The repository scripts detect the normal Steam Deck paths and also accept `STEAM
 
 Gaming Mode exposes both windows in Steam's window switcher. The full Item Assistant interface is usable there, but its layout is much more comfortable in Desktop Mode or on Windows. The automatic infinite-stash import works without switching windows.
 
-Automatic Item Assistant updates are managed by the compatibility tool. It accepts only a fully published versioned release from `lbr88/decky-grim-dawn-item-assistant` containing the official installer, its exact CI-tested Decky bridge, and repository-bound SHA-256 metadata. It captures a complete rollback generation and validates the candidate under Proton before launching Grim Dawn. Any failed or interrupted update restores the previous verified pair. The current working installation is preserved as `generation-1` under `~/.local/share/gdia-steam-deck/update/`.
+Automatic Item Assistant updates are managed by the compatibility tool. It accepts only a fully published versioned release from `lbr88-labs/decky-grim-dawn-item-assistant` containing the official installer, its exact CI-tested Decky bridge, and repository-bound SHA-256 metadata. It captures a complete rollback generation and validates the candidate under Proton before launching Grim Dawn. Any failed or interrupted update restores the previous verified pair. The current working installation is preserved as `generation-1` under `~/.local/share/gdia-steam-deck/update/`.
 
 ## Known-good versions
 

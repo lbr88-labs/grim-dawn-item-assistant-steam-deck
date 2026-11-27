@@ -3,7 +3,7 @@ import unittest
 
 from scripts.gdia_update.metadata import MetadataError, select_release, verify_release_manifest
 
-REPOSITORY = "lbr88/decky-grim-dawn-item-assistant"
+REPOSITORY = "lbr88-labs/decky-grim-dawn-item-assistant"
 
 
 def manifest(sequence: int = 2, repository: str = REPOSITORY) -> bytes:

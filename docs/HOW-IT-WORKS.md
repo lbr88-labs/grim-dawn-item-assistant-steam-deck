@@ -21,7 +21,7 @@ Steam App 219990
 Its launch sequence is:
 
 1. Steam invokes the custom tool for App ID `219990` using `waitforexitandrun`.
-2. The automatic updater recovers any interrupted transaction, verifies the active generation, and checks published versioned release metadata from the expected `lbr88/decky-grim-dawn-item-assistant` GitHub repository.
+2. The automatic updater recovers any interrupted transaction, verifies the active generation, and checks published versioned release metadata from the expected `lbr88-labs/decky-grim-dawn-item-assistant` GitHub repository.
 3. An eligible release is backed up, installed with its exact bridge, and accepted only after preflight plus a controlled Item Assistant readiness test; any failure restores the previous program and user data.
 4. A preflight verifies the installed `IAGrim.dll` against the Decky bridge manifest. A missing or overwritten bridge blocks the game launch.
 5. The preflight defers Item Assistant's built-in update check, because an upstream update must be paired with a version-matched bridge first.

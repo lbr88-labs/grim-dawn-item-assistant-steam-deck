@@ -6,11 +6,11 @@ Status: Approved and implemented
 
 ## Intent
 
-Deliver a tested official Item Assistant installer and its exactly matching Decky bridge directly from GitHub Releases in `lbr88/decky-grim-dawn-item-assistant`. The Steam launcher treats the pair as one transaction, validates it under Proton, and restores the last-known-working generation on failure.
+Deliver a tested official Item Assistant installer and its exactly matching Decky bridge directly from GitHub Releases in `lbr88-labs/decky-grim-dawn-item-assistant`. The Steam launcher treats the pair as one transaction, validates it under Proton, and restores the last-known-working generation on failure.
 
 ## Deliberately reduced trust model
 
-This personal-repository design trusts HTTPS and control of the GitHub repository `lbr88/decky-grim-dawn-item-assistant`. It deliberately has no detached signature, signing key, signing secret, protected signing environment, GitHub Pages branch, or separate channel pointer.
+This personal-repository design trusts HTTPS and control of the GitHub repository `lbr88-labs/decky-grim-dawn-item-assistant`. It deliberately has no detached signature, signing key, signing secret, protected signing environment, GitHub Pages branch, or separate channel pointer.
 
 The Deck verifies the GitHub API response names the expected owner/repository, accepts only published non-draft non-prerelease tags beginning `gdia-update-`, downloads an immutable versioned `update-manifest.json` asset from that same repository and tag, and verifies declared sizes and SHA-256 hashes before execution. Sequence values must increase locally.
 
@@ -54,8 +54,8 @@ Generation 1 is Item Assistant `1.5.9816.11710` with bridge SHA-256 `b216467285f
 
 ## Repositories
 
-- Integration and Deck launcher: `lbr88/grim-dawn-item-assistant-steam-deck`
-- Decky bridge and update releases: `lbr88/decky-grim-dawn-item-assistant`
+- Integration and Deck launcher: `lbr88-labs/grim-dawn-item-assistant-steam-deck`
+- Decky bridge and update releases: `lbr88-labs/decky-grim-dawn-item-assistant`
 - Official upstream Item Assistant: `marius00/iagd`
 
 No new repository is required.

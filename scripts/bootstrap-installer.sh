@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repository_url="${GDIA_REPOSITORY_ARCHIVE_URL:-https://github.com/lbr88/grim-dawn-item-assistant-steam-deck/archive/refs/heads/main.tar.gz}"
+repository_url="${GDIA_REPOSITORY_ARCHIVE_URL:-https://github.com/lbr88-labs/grim-dawn-item-assistant-steam-deck/archive/refs/heads/main.tar.gz}"
 data_root="${XDG_DATA_HOME:-$HOME/.local/share}/gdia-steam-deck"
 target="$data_root/repository"
 backup_root="$data_root/backups"

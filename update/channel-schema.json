@@ -9,7 +9,7 @@
   ],
   "properties": {
     "schemaVersion": {"const": 1},
-    "repository": {"const": "lbr88/decky-grim-dawn-item-assistant"},
+    "repository": {"const": "lbr88-labs/decky-grim-dawn-item-assistant"},
     "releaseTag": {"type": "string", "pattern": "^gdia-update-"},
     "sequence": {"type": "integer", "minimum": 1},
     "artifacts": {"type": "array", "minItems": 2, "maxItems": 2}

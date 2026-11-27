@@ -4,7 +4,7 @@
 
 **Goal:** Publish tested Item Assistant/Decky pairs in the existing personal Decky repository and update transactionally from its GitHub Releases API without separate signing.
 
-**Architecture:** GitHub Actions builds and Steam-tests an exact pair, generates repository/tag-bound metadata with SHA-256 hashes, uploads all three assets to a draft release, and publishes it last. The Deck discovers published releases from `lbr88/decky-grim-dawn-item-assistant`, verifies identity, monotonic sequence and hashes, then uses the existing journaled generation transaction and rollback engine.
+**Architecture:** GitHub Actions builds and Steam-tests an exact pair, generates repository/tag-bound metadata with SHA-256 hashes, uploads all three assets to a draft release, and publishes it last. The Deck discovers published releases from `lbr88-labs/decky-grim-dawn-item-assistant`, verifies identity, monotonic sequence and hashes, then uses the existing journaled generation transaction and rollback engine.
 
 **Tech Stack:** Python 3 standard library, Bash, GitHub Actions, PowerShell, Proton/Wine, `unittest`.
 
@@ -12,9 +12,9 @@
 
 ## Global Constraints
 
-- Use only the two existing `lbr88` repositories; do not create a repository or Pages channel.
+- Use only the two existing `lbr88-labs` repositories; do not create a repository or Pages channel.
 - Do not require a signing key, secret, environment, public key, or detached signature.
-- Accept only published, non-prerelease `gdia-update-` releases owned by `lbr88/decky-grim-dawn-item-assistant`.
+- Accept only published, non-prerelease `gdia-update-` releases owned by `lbr88-labs/decky-grim-dawn-item-assistant`.
 - Preserve locking, cache re-verification, archive bounds, disk reserve, complete current-data snapshots, controlled startup, and verified rollback.
 - Keep generation 1 immutable and never execute bytes before verifying manifest size and SHA-256.
 - Push non-destructively only after full local verification.
